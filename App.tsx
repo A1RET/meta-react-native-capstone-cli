@@ -142,6 +142,7 @@ function AppContent() {
                             flex: 1,
                             backgroundColor: '#cad2d9',
                         },
+                        headerTitleAlign: 'center',
                         headerBackButtonDisplayMode: 'minimal',
                         headerTitle: () => <LogoTitle />,
                         headerRight: () => <Header />,

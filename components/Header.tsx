@@ -17,15 +17,19 @@ export default function Header() {
 
     return (
         <Pressable onPress={() => navigation.navigate('profile')}>
-            {user?.photo ? (
-                <Image style={styles.avatar} resizeMode="cover" source={{ uri: user.photo }} />
-            ) : (
-                user?.firstName && (
-                    <View style={styles.avatar}>
+            <View style={styles.avatar}>
+                {user?.photo ? (
+                    <Image
+                        style={styles.avatarImage}
+                        resizeMode="cover"
+                        source={{ uri: user.photo }}
+                    />
+                ) : (
+                    user?.firstName && (
                         <Text style={styles.avatarText}>{getUserFirstLetters()}</Text>
-                    </View>
-                )
-            )}
+                    )
+                )}
+            </View>
         </Pressable>
     );
 }
@@ -38,6 +42,11 @@ const styles = StyleSheet.create({
         backgroundColor: '#EDEFF1',
         width: 36,
         height: 36,
+        overflow: 'hidden',
+    },
+    avatarImage: {
+        width: '100%',
+        height: '100%',
     },
     avatarText: {
         fontSize: 12,
